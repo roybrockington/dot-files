@@ -5,6 +5,7 @@
 # general
 set fish_greeting ""
 set -gx TERM xterm-256color
+bind \ct '~/.local/bin/tmux-sessionizer'
 
 # theme
 set -g theme_color_scheme terminal-dark
@@ -19,3 +20,4 @@ set -g fish_prompt_pwd_dir_length 0
 # networking
 alias dhcp="sudo ipconfig set en0 BOOTP && sudo ipconfig set en0 DHCP"
 alias vim="nvim"
+export PATH="$HOME/.local/bin:$PATH"

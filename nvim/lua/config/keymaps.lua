@@ -3,10 +3,16 @@
 -- Add any additional keymaps here
 --
 -- vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+local keymap = vim.keymap
+local opts = { noremap = true, silent = true }
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
-vim.keymap.set("n", "<Tab>", "gt")
-vim.keymap.set("n", "<S-Tab>", "gT")
+-- Do not cut when deleting
+keymap.set("n", "x", '"_x')
+
+keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+
+keymap.set("n", "<tab>", "<cmd>tabnext<cr>", opts)
+keymap.set("n", "<s-tab>", "<cmd>tabprevious<cr>", opts)
